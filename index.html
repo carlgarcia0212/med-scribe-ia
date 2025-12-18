@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Medical Scribe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+                <span>MedScribe AI</span>
+            </div>
+            <nav>
+                <a href="#" class="active">Nueva Consulta</a>
+                <a href="#">Historial</a>
+                <a href="#" id="settings-link">Configuración</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Nueva Consulta Gastroenterología</h1>
+                <div class="status-badge" id="status-badge">
+                    <span class="status-dot"></span>
+                    <span id="status-text">Listo para escuchar</span>
+                </div>
+            </header>
+
+            <div class="workspace">
+                <!-- Transcript Section -->
+                <section class="panel transcript-panel">
+                    <div class="panel-header">
+                        <h2>Transcripción en Vivo</h2>
+                        <div class="scrolling-wave hidden" id="recording-indicator">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="transcript-box" id="transcript-output" contenteditable="true" style="outline: none;">
+                        <p class="placeholder-text">Presione el botón del micrófono para comenzar a escuchar la
+                            consulta...</p>
+                    </div>
+                    <div class="controls">
+                        <button id="record-btn" class="btn btn-primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                <line x1="12" y1="19" x2="12" y2="23" />
+                                <line x1="8" y1="23" x2="16" y2="23" />
+                            </svg>
+                            Iniciar Escucha
+                        </button>
+                        <button id="generate-btn" class="btn btn-secondary" disabled>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                                <polyline points="10 9 9 9 8 9" />
+                            </svg>
+                            Generar Ficha
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Clinical Record Section -->
+                <section class="panel record-panel">
+                    <div class="panel-header">
+                        <h2>Ficha Clínica AI</h2>
+                        <button class="btn-icon" title="Copiar"><svg width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                            </svg></button>
+                    </div>
+                    <div class="record-content" id="clinical-record-output">
+                        <div class="empty-state">
+                            <p>La evolución clínica estructurada aparecerá aquí después del procesamiento.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        <!-- API Key Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Configuración</h2>
+                    <button id="close-modal-btn" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="api-key-input">OpenAI API Key</label>
+                        <input type="password" id="api-key-input" placeholder="sk-proj-...">
+                        <p class="help-text">Su clave se guarda localmente en su navegador.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="save-api-key-btn" class="btn btn-primary">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
